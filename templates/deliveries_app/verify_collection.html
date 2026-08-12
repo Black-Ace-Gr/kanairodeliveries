@@ -1,0 +1,61 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+Verify Collection
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+                <h3>Verify Parcel Collection</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+
+                        <div class="alert alert-danger">
+
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label>Tracking Number</label>
+                        {{ form.tracking_number }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Verification Code</label>
+                        {{ form.verification_code }}
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Verify & Release Parcel
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

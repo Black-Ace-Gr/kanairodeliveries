@@ -1,0 +1,57 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+Parcel Details
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h3>Tracking: {{ parcel.tracking_number }}</h3>
+
+        <hr>
+
+        <p><strong>Status:</strong> {{ parcel.status }}</p>
+
+        <p><strong>Sender:</strong> {{ parcel.sender.phone_number }}</p>
+
+        <p><strong>Receiver:</strong> {{ parcel.receiver.phone_number }}</p>
+
+        <p><strong>Description:</strong> {{ parcel.description }}</p>
+
+        <p><strong>Weight:</strong> {{ parcel.weight }} kg</p>
+
+        <p><strong>Value:</strong> {{ parcel.declared_value }}</p>
+
+        <hr>
+
+        <h5>Tracking History</h5>
+
+        {% for event in history %}
+
+            <div class="border-start border-3 ps-3 mb-3">
+
+                <strong>{{ event.status }}</strong><br>
+
+                <small>{{ event.created_at }}</small><br>
+
+                {% if event.note %}
+                    <em>{{ event.note }}</em>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No tracking history yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

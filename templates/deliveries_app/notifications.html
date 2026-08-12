@@ -1,0 +1,45 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+Notifications
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Notifications</h2>
+
+{% if notifications %}
+
+    {% for notification in notifications %}
+
+        <div class="card mb-3 shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ notification.title }}
+                </h5>
+
+                <p class="card-text">
+                    {{ notification.message }}
+                </p>
+
+                <small class="text-muted">
+                    {{ notification.created_at }}
+                </small>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="alert alert-info">
+        No notifications available.
+    </div>
+
+{% endif %}
+
+{% endblock %}

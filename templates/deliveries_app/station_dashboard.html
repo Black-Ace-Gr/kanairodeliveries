@@ -1,0 +1,91 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+Station Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Station Operations</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h4>Active Parcels</h4>
+
+        {% for parcel in parcels %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <strong>{{ parcel.tracking_number }}</strong><br>
+
+                        From: {{ parcel.origin_station.name }}<br>
+
+                        To: {{ parcel.destination_station.name }}<br>
+
+                        Status: <b>{{ parcel.status }}</b>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="btn-group">
+
+                    <form method="POST" action="{% url 'station_dashboard' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="parcel_id" value="{{ parcel.id }}">
+                        <input type="hidden" name="status" value="RECEIVED_AT_ORIGIN">
+                        <button class="btn btn-sm btn-primary">
+                            Received
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'station_dashboard' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="parcel_id" value="{{ parcel.id }}">
+                        <input type="hidden" name="status" value="IN_TRANSIT">
+                        <button class="btn btn-sm btn-warning">
+                            In Transit
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'station_dashboard' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="parcel_id" value="{{ parcel.id }}">
+                        <input type="hidden" name="status" value="ARRIVED_AT_DESTINATION">
+                        <button class="btn btn-sm btn-info">
+                            Arrived
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'station_dashboard' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="parcel_id" value="{{ parcel.id }}">
+                        <input type="hidden" name="status" value="READY_FOR_COLLECTION">
+                        <button class="btn btn-sm btn-success">
+                            Ready
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No active parcels.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

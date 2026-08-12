@@ -1,0 +1,61 @@
+body {
+    background-color: #f6f7fb;
+    font-family: Arial, sans-serif;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Navbar */
+.navbar {
+    padding: 12px 0;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+}
+
+/* Form inputs */
+input, select, textarea {
+    border-radius: 8px !important;
+    padding: 10px !important;
+}
+
+/* Dashboard cards */
+.dashboard-card {
+    transition: 0.2s ease-in-out;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Parcel status colors */
+.status-CREATED {
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.status-IN_TRANSIT {
+    color: #fd7e14;
+    font-weight: bold;
+}
+
+.status-ARRIVED_AT_DESTINATION {
+    color: #0dcaf0;
+    font-weight: bold;
+}
+
+.status-READY_FOR_COLLECTION {
+    color: #198754;
+    font-weight: bold;
+}
+
+.status-DELIVERED {
+    color: #0f5132;
+    font-weight: bold;
+}

@@ -1,0 +1,81 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+My Parcels
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <h3>Sent Parcels</h3>
+
+        {% for parcel in sent_parcels %}
+
+            <div class="card mb-2 shadow-sm">
+
+                <div class="card-body">
+
+                    <strong>{{ parcel.tracking_number }}</strong><br>
+
+                    To: {{ parcel.receiver.phone_number }}<br>
+
+                    Status: {{ parcel.status }}
+
+                    <br><br>
+
+                    <a href="{% url 'parcel_detail' parcel.tracking_number %}">
+                        View
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No parcels sent yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h3>Received Parcels</h3>
+
+        {% for parcel in received_parcels %}
+
+            <div class="card mb-2 shadow-sm">
+
+                <div class="card-body">
+
+                    <strong>{{ parcel.tracking_number }}</strong><br>
+
+                    From: {{ parcel.sender.phone_number }}<br>
+
+                    Status: {{ parcel.status }}
+
+                    <br><br>
+
+                    <a href="{% url 'parcel_detail' parcel.tracking_number %}">
+                        View
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No parcels received yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "deliveries_app/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Welcome,
+
+    {{ user.phone_number }}
+
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>
+                    Parcels Sent
+                </h5>
+
+                <h2>
+                    {{ sent_count }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>
+                    Parcels Received
+                </h5>
+
+                <h2>
+                    {{ received_count }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h5>
+                    Unread Notifications
+                </h5>
+
+                <h2>
+                    {{ unread_notifications }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-5">
+
+    <a
+        href="{% url 'create_parcel' %}"
+        class="btn btn-primary"
+    >
+        Create Parcel
+    </a>
+
+    <a
+        href="{% url 'my_parcels' %}"
+        class="btn btn-secondary"
+    >
+        My Parcels
+    </a>
+
+</div>
+
+{% endblock %}

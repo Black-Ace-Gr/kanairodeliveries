@@ -1,0 +1,25 @@
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 301 0
+code 400, message Bad request version (';\xc8\xdb\\x03\xc1\xb0\\x8b\xdf\xd4\xb1')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad HTTP/0.9 request type ('\\x16\\x03\\x01\\x07\\x00\\x01\\x00\\x06\xfc\\x03\\x03\\x88\\x89\xdd\\x00\xb2\xf0f\\x90x:qS\\x87\xf0+\\x9f\xc70\\x89\\x19e\xccS#\xc24X\\x12\\x8e')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad request version ('\xb0\xa4XK\\x83\\x00V\\x95\\x9f')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad request version ('\\x08L\xa4\xa2\xc6\\x95.\\x01\xa7\xfb')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad request version ('*\xfc\xa8\\x1a\xc5\xe3\xcf\\x17\xdf\xae\\x86\\x8cuX\xa6')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad request version ('D\\x9do[r\xe8\\x9fQ\xaa')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+C:\Users\HP\OneDrive\Desktop\My_Jobs\Delivery_App\Deliveries\Deliveries\settings.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\HP\OneDrive\Desktop\My_Jobs\Delivery_App\Deliveries\Deliveries\settings.py changed, reloading.
+Watching for file changes with StatReloader
+code 400, message Bad request version ('**\\x13\\x01\\x13\\x02\\x13\\x03\xc0+\xc0/\xc0,\xc00\xcc\xa9\xcc\xa8\xc0\\x13\xc0\\x14\\x00\\x9c\\x00\\x9d\\x00/\\x005\\x01\\x00\\x06s')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+code 400, message Bad request version ('n\xdc')
+You're accessing the development server over HTTPS, but it only supports HTTP.
+C:\Users\HP\OneDrive\Desktop\My_Jobs\Delivery_App\Deliveries\Deliveries\settings.py changed, reloading.
+Watching for file changes with StatReloader
